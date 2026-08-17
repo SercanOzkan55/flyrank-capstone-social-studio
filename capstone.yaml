@@ -1,0 +1,27 @@
+version: "1.0"
+name: "flyrank-capstone-social-studio"
+run: "npm run start"
+seed: "npm run seed"
+test: "npm test"
+eval: "npm run eval"
+base_url: "http://localhost:3000"
+
+probes:
+  probe_1_idempotent_publish:
+    endpoint: "POST /api/simulate/hammer-publish"
+    description: "Publishes same campaign repeatedly with same Idempotency-Key; expects exactly 1 post"
+  probe_2_rate_limit_429:
+    endpoint: "POST /api/fake-platform/simulate/enable-429"
+    description: "Simulates 429 Too Many Requests; verifies worker honors Retry-After and backs off"
+  probe_3_durable_scheduling:
+    endpoint: "POST /api/campaigns/:id/schedule"
+    description: "Schedules post; verifies durable worker resumes upon restart without duplicates"
+  probe_4_signed_webhook:
+    endpoint: "POST /webhook/social-delivery"
+    description: "Verifies HMAC-SHA256 signature; rejects forged with 400, updates status to published on valid"
+  probe_5_image_variants:
+    endpoint: "POST /api/campaigns"
+    description: "Generates Instagram 1080x1080, X 1600x900, LinkedIn 1200x627 and tailored captions"
+  probe_6_token_encryption:
+    endpoint: "GET /api/system/probes"
+    description: "Verifies OAuth tokens are AES-256-GCM encrypted with random IV at rest"

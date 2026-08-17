@@ -1,0 +1,88 @@
+{
+  "posts": [
+    {
+      "id": "post-dist-sys-01",
+      "slug": "building-resilient-backend-services",
+      "title": "Building Resilient Backend Services That Survive Production Chaos",
+      "excerpt": "A comprehensive guide to designing backend pipelines with idempotent retry mechanisms, rate-limit backoff, and durable state recovery.",
+      "body": "When building modern cloud backends, network partitions and downstream rate limits are not anomalies—they are everyday realities. In this engineering deep-dive, we explore how to construct adapter layers that cleanly separate platform quirks from core business logic. We investigate how deterministic idempotency keys prevent duplicate billing or social posting events, how exponential backoff with jitter prevents thundering herds, and how to verify third-party delivery webhooks with timing-safe HMAC SHA-256 signatures.",
+      "url": "https://flyrank.ai/blog/building-resilient-backend-services",
+      "coverImage": "resilient_backend_cover.png",
+      "tags": [
+        "Backend",
+        "SystemDesign",
+        "DistributedSystems",
+        "Reliability"
+      ],
+      "publishedAt": "2026-08-15T09:00:00.000Z"
+    },
+    {
+      "id": "post-idempotency-02",
+      "slug": "idempotent-api-design-patterns",
+      "title": "Idempotency Keys in Practice: Eliminating Duplicate Side Effects",
+      "excerpt": "Why duplicate requests happen during network timeouts and how to implement deterministic idempotency keys that guarantee exactly-once behavior.",
+      "body": "Every backend engineer encounters the retry timeout dilemma: did the downstream service receive my request before the network dropped? Without an idempotency key, retrying means double-posting or double-charging. We analyze Stripe and AWS idempotency models, SQLite state locks, and atomic transaction guards.",
+      "url": "https://flyrank.ai/blog/idempotent-api-design-patterns",
+      "coverImage": "idempotency_patterns_cover.png",
+      "tags": [
+        "Idempotency",
+        "Architecture",
+        "API",
+        "Security"
+      ],
+      "publishedAt": "2026-08-16T11:30:00.000Z"
+    },
+    {
+      "id": "post-webhooks-03",
+      "slug": "cryptographic-webhook-verification",
+      "title": "Zero-Trust Webhook Ingestion: HMAC-SHA256 & Timing-Safe Checks",
+      "excerpt": "How to verify inbound webhook signatures to reject forged payloads and safely update asynchronous job statuses in production.",
+      "body": "Asynchronous publishing systems rely on delivery callbacks to confirm that a post went live. However, exposing an open webhook receiver introduces severe forgery risks. In this article, we demonstrate how to compute HMAC signatures over raw request bodies and use crypto.timingSafeEqual to eliminate timing attack vectors.",
+      "url": "https://flyrank.ai/blog/cryptographic-webhook-verification",
+      "coverImage": "webhook_security_cover.png",
+      "tags": [
+        "Security",
+        "Cryptography",
+        "Webhooks",
+        "TypeScript"
+      ],
+      "publishedAt": "2026-08-17T08:00:00.000Z"
+    }
+  ],
+  "campaigns": [],
+  "socialPosts": [
+    {
+      "id": "soc_crash_test_01",
+      "campaignId": "cmp_crash_test",
+      "platform": "instagram",
+      "caption": "🚀 BUILDING RESILIENT BACKEND SERVICES THAT SURVIVE PRODUCTION CHAOS\n━━━━━━━━━━━━━━━━━━━━\nA comprehensive guide to designing backend pipelines with idempotent retry mechanisms, rate-limit backoff, and durable state recovery.\n\n💡 Key Engineering Principles:\n• Idempotent execution (retry never creates duplicates)\n• Durable state tracking across worker restarts\n• Signature-verified delivery webhooks\n\n🔗 Full engineering deep-dive link in bio!\n\n#softwareengineering #backenddeveloper #systemdesign #distributedsystems #codinglife #flyrank #backend",
+      "imageVariant": {
+        "platform": "instagram",
+        "width": 1080,
+        "height": 1080,
+        "aspectRatio": "1:1",
+        "filename": "variant_instagram_1080x1080.svg",
+        "dataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDgwIiBoZWlnaHQ9IjEwODAiIHZpZXdCb3g9IjAgMCAxMDgwIDEwODAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM4MzNhYjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNmZDFkMWQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZmNiMDQ1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gNDAgMCBMIDAgMCAwIDQwIiBmaWxsPSJub25lIiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC4wNikiIHN0cm9rZS13aWR0aD0iMSIvPgogICAgPC9wYXR0ZXJuPgogIDwvZGVmcz4KCiAgPCEtLSBCYXNlIEdyYWRpZW50ICYgR3JpZCAtLT4KICA8cmVjdCB3aWR0aD0iMTA4MCIgaGVpZ2h0PSIxMDgwIiBmaWxsPSJ1cmwoI2JnKSIgLz4KICA8cmVjdCB3aWR0aD0iMTA4MCIgaGVpZ2h0PSIxMDgwIiBmaWxsPSJ1cmwoI2dyaWQpIiAvPgoKICA8IS0tIFN1YnRsZSBvdmVybGF5IHZpZ25ldHRlIC0tPgogIDxyZWN0IHdpZHRoPSIxMDgwIiBoZWlnaHQ9IjEwODAiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjM1IiAvPgoKICA8IS0tIFNhZmUgWm9uZSBWaXN1YWwgR3VpZGUgKGJvcmRlcikgLS0+CiAgPHJlY3QgeD0iODEiIHk9IjgxIiB3aWR0aD0iOTE4IiBoZWlnaHQ9IjkxOCIgCiAgICAgICAgZmlsbD0icmdiYSgxMCwgMTUsIDI1LCAwLjY1KSIgcng9IjI0IiBzdHJva2U9InJnYmEoMjU1LCAyNTUsIDI1NSwgMC4yKSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgoKICA8IS0tIFNhZmUtem9uZSBDb250ZW50IENvbnRhaW5lciAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzEsIDE0MSkiPgogICAgPCEtLSBDYXRlZ29yeSBQaWxsIC0tPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIzNCIgcng9IjE3IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMikiIC8+CiAgICA8dGV4dCB4PSI4MCIgeT0iMjIiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICdTZWdvZSBVSScsIFJvYm90bywgc2Fucy1zZXJpZiIgCiAgICAgICAgICBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iMS41Ij4KICAgICAgQkFDS0VORAogICAgPC90ZXh0PgoKICAgIDwhLS0gUGxhdGZvcm0gU3BlYyBCYWRnZSAtLT4KICAgIDx0ZXh0IHg9IjgxOCIgeT0iMjIiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIAogICAgICAgICAgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2EwYWVjMCIgdGV4dC1hbmNob3I9ImVuZCI+CiAgICAgIElOU1RBR1JBTSDCtyAxOjEgU1FVQVJFCiAgICA8L3RleHQ+CgogICAgPCEtLSBUaXRsZSBpbnNpZGUgU2FmZSBab25lIC0tPgogICAgPGZvcmVpZ25PYmplY3QgeD0iMCIgeT0iNzAiIHdpZHRoPSI4MTgiIGhlaWdodD0iNzU4Ij4KICAgICAgPGRpdiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94aHRtbCIgc3R5bGU9ImNvbG9yOiB3aGl0ZTsgZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgJ1NlZ29lIFVJJywgUm9ib3RvLCBzYW5zLXNlcmlmOyBmb250LXNpemU6IDU2cHg7IGZvbnQtd2VpZ2h0OiA4MDA7IGxpbmUtaGVpZ2h0OiAxLjI1OyB0ZXh0LXNoYWRvdzogMCA0cHggMTJweCByZ2JhKDAsMCwwLDAuNSk7Ij4KICAgICAgICBCdWlsZGluZyBSZXNpbGllbnQgQmFja2VuZCBTZXJ2aWNlcyBUaGF0IFN1cnZpdmUgUHJvZHVjdGlvbiBDaGFvcwogICAgICA8L2Rpdj4KICAgIDwvZm9yZWlnbk9iamVjdD4KCiAgICA8IS0tIEJyYW5kIC8gQXV0aG9yIEZvb3RlciB3aXRoaW4gc2FmZSB6b25lIC0tPgogICAgPHRleHQgeD0iMCIgeT0iODI4IiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnU2Vnb2UgVUknLCBSb2JvdG8sIHNhbnMtc2VyaWYiIAogICAgICAgICAgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2UyZThmMCI+CiAgICAgIOKaoSBGbHlSYW5rIFNvY2lhbCBTdHVkaW8gwrcgMTA4MMOXMTA4MCAoMToxKQogICAgPC90ZXh0PgogIDwvZz4KPC9zdmc+",
+        "bufferSizeBytes": 2337,
+        "safeZone": {
+          "x": 81,
+          "y": 81,
+          "width": 918,
+          "height": 918
+        }
+      },
+      "status": "published",
+      "idempotencyKey": "eval_idemp_crash_test_01",
+      "encryptedToken": {
+        "iv": "b0655b86c31a984c4300159f",
+        "ciphertext": "2b5e59e9203389920b71d96f061003e7e0b1ab13e9c46a79fd67df66b313ba4f366550ed09a15d8368fa9d76de41321f77",
+        "tag": "cff89ee6305e5082dd2772fad2d91351"
+      },
+      "attempts": 1,
+      "scheduledFor": "2026-08-17T19:55:32.913Z",
+      "platformPostId": "instagram_post_137aa6a930da",
+      "publishedAt": "2026-08-17T19:55:37.919Z"
+    }
+  ],
+  "deliveryEvents": []
+}
