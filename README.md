@@ -23,6 +23,30 @@
 
 ---
 
+## 📌 Which brief this implements — and where the fake platform came from
+
+This project targets the **original "Multi-Platform Social Campaign Publisher" brief**. That brief instructed students to build against a *provided* fake-platform server at `starters/challenge-5-social/`. **That starter was never shipped and does not exist.** The course's follow-up notice confirmed the original brief remains valid for grading, provided that one missing piece is replaced by the student.
+
+**Route taken: write the fake platform server from scratch, in-repo.**
+
+Implementation: [`src/fake-platform/server.ts`](src/fake-platform/server.ts) — ~200 lines of Express, mounted at `/api/fake-platform`. It supplies everything the missing starter was meant to supply:
+
+| Required capability | Endpoint |
+|---|---|
+| OAuth token endpoint | `POST /api/fake-platform/oauth/token` |
+| Publish endpoint honouring `Idempotency-Key` (dedupes, returns the original post on replay) | `POST /api/fake-platform/v1/posts` |
+| Fault-injection switch returning `429` with `Retry-After` | `POST /api/fake-platform/simulate/enable-429` (`/disable-429` to clear) |
+| HMAC-SHA256-signed delivery callback to the app's webhook | dispatched post-publish → `POST /webhook/social-delivery`, header `X-Hub-Signature-256` |
+| Observability for demos/tests (unique posts, duplicates trapped, 429 hits) | `GET /api/fake-platform/stats` |
+
+Why this route rather than Mockoon / WireMock / Prism, or a real platform:
+
+- **Self-contained and stranger-reproducible.** `npm install && npm run seed && npm run start` boots the app *and* its mock platform in a single process — no second service, no OpenAPI spec to load, no account signup, no credit card.
+- **The signature contract is enforced on both ends by one module.** [`src/security/webhookSignature.ts`](src/security/webhookSignature.ts) signs the mock's outbound callback and verifies the app's inbound webhook, so a forged `X-Hub-Signature-256` is rejected `400` through `crypto.timingSafeEqual`. An off-the-shelf mock would have needed a separate signing script to achieve the same.
+- **Sandbox-first is preserved.** No real social account is touched anywhere in the core path. Publishing to a live platform (Telegram / Discord / Mastodon) remains an opt-in stretch, exactly as the brief specifies.
+
+---
+
 ## 🏗️ System Architecture
 
 ```
